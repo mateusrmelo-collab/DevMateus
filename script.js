@@ -12,7 +12,7 @@ const openWindows = new Map();
 let obCurrentTrackIdx = 0;
 let obIsPlaying = true;
 let obIntervalTime = null;
-let obSeconds = 102; 
+let obSeconds = 102;
 
 const icons = {
   about: 'fa-solid fa-user',
@@ -35,400 +35,50 @@ const appIconImages = {
 const apps = {
   about: {
     title: 'Sobre Mim',
-    status: 'Mateus Rodrigues // Web Developer // Online no Perfil // Gamerscore: 48,500 G',
+    status: 'Mateus Rodrigues // Web Developer',
     bodyClass: 'ob-window-body',
     content: `
-      <div class="xbox-myspace-container">
-        
-        <header class="profile-header-banner">
-          <div class="header-left-box">
-            <div class="profile-avatar-frame">
+      <div class="goth">
 
-              <img src="assets/download20260500235506.png" alt="Mateus Rodrigues" class="profile-avatar-img"></span>
-            </div>
-            <div class="gamertag-tag">
-              <i class="fa-brands fa-xbox"></i> MATEUS_DEV
-            </div>
+        <section class="goth-panel goth-p1">
+          <div class="goth-oval"><img src="assets/download20260500235506.png" alt="Mateus Rodrigues"></div>
+          <div class="goth-box">
+            <h2 class="goth-name">Mateus Rodrigues</h2>
+            <span class="goth-role">Web Developer</span>
+            <p><span class="goth-cap">M</span>ateus é desenvolvedor web full-stack de São Paulo. Gosta de transformar ideias complexas em interfaces rápidas, limpas e com identidade. Aprendeu a programar jogando no Xbox e desmontando como a web funciona por dentro.</p>
           </div>
+        </section>
 
-          <div class="header-main-info">
-            <div class="profile-title-bar">
-              <h2>Mateus Rodrigues</h2>
-              <span class="badge-tag tag-online">ONLINE</span>
-              <span class="badge-tag tag-gamerscore"><i class="fa-solid fa-trophy"></i> 48,500 G</span>
-            </div>
-            
-            <p class="myspace-mood">
-              <strong>Mateus: </strong><em>"Se a vida te der limões, não faça limonada. Construa um império e faça a vida se arrepender de ter começado essa história."</em>
-            </p>
+        <section class="goth-panel goth-p2">
+          <article class="goth-item"><p><span class="goth-cap">S</span>e a vida te der limões, não reclame. Use como combustível e construa algo tão grande que ninguém veja a dificuldade, só o que você criou.</p></article>
+          <article class="goth-item"><p><span class="goth-cap">I</span>nterfaces do Xbox e dos anos 2000 me ensinaram o valor de uma experiência imersiva que responde rápido.</p></article>
+          <article class="goth-item"><p><span class="goth-cap">H</span>ardware clássico e teclados mecânicos me fascinam, assim como entender como processador, memória e código conversam.</p></article>
+        </section>
 
-            <div class="header-meta-grid">
-              <div class="meta-item"><i class="fa-solid fa-code"></i> <span>Web Developer & Full-Stack</span></div>
-              <div class="meta-item"><i class="fa-solid fa-location-dot"></i> <span>São Paulo, Brasil</span></div>
-              <div class="meta-item"><i class="fa-solid fa-gamepad"></i> <span>Reputação: ★★★★★</span></div>
-            </div>
+        <section class="goth-panel goth-p3">
+          <div class="goth-col">
+            <article class="goth-item"><p><span class="goth-cap">T</span>rabalho com HTML5, CSS3, JavaScript, PHP, MySQL e C++.</p></article>
+            <article class="goth-item"><p><span class="goth-cap">E</span>studo agora React, Node.js e Python.</p></article>
+            <article class="goth-item"><p><span class="goth-cap">U</span>so VS Code, Visual Studio, Git, GitHub, Arduino e Composer.</p></article>
+            <article class="goth-item"><p><span class="goth-cap">B</span>lender e Inkscape cuidam do design e do 3D.</p></article>
           </div>
-        </header>
+          <aside class="goth-log">
+            <h3>Trajetória</h3>
+            <ol>
+              <li><b>I</b> Primeiros passos em HTML, CSS, JavaScript e C++.</li>
+              <li><b>II</b> Sistemas reais com autenticação e bancos relacionais.</li>
+              <li><b>III</b> Portfólio interativo e projetos full-stack.</li>
+              <li><b>IV</b> Próxima missão: colaborar em projetos de alto impacto.</li>
+            </ol>
+          </aside>
+        </section>
 
-        <nav class="dashboard-blades">
-          <button type="button" class="blade-btn active" onclick="obSwitchTab('overview', this)"><i class="fa-solid fa-layer-group"></i> Perfil & Visão Geral</button>
-          <button type="button" class="blade-btn" onclick="obSwitchTab('top8', this)"><i class="fa-solid fa-star"></i> Tech Stack (Top 8 Core)</button>
-          <button type="button" class="blade-btn" onclick="obSwitchTab('achievements', this)"><i class="fa-solid fa-trophy"></i> Conquistas & Log</button>
-          <button type="button" class="blade-btn" onclick="obSwitchTab('comments', this)"><i class="fa-solid fa-comments"></i> Mural de Recados</button>
-        </nav>
-
-        <div class="dashboard-content">
-          
-          <div class="tab-pane active" id="ob-tab-overview">
-            <div class="myspace-about-card">
-              <h3><i class="fa-solid fa-address-card"></i> Sobre Mim // A Filosofia de Desenvolvimento</h3>
-              <p>Olá mundo! Sou o Mateus, desenvolvedor web apaixonado por transformar ideias complexas em interfaces rápidas, intuitivas e limpas. Minha jornada na tecnologia começou cedo: jogando clássicos no Xbox e explorando como a web funcionava por baixo dos panos. Essa vivência prática moldou minha forma de programar hoje: foco em performance, respeito pelas bases da programação, curiosidade para resolver bugs difíceis e um design que tenha identidade de verdade.</p>
-            </div>
-
-            <div class="overview-grid">
-              <article class="overview-vibe-card card-skate">
-                <div class="overview-icon"><i class="fa-solid fa-person-skating"></i></div>
-                <div class="overview-text">
-                  <h4>Minha filosofia</h4>
-                  <p>Se a vida te der limões, não perca tempo reclamando. Use cada um deles como combustível para construir algo tão grande que um dia as pessoas enxerguem apenas o que você criou, e não as dificuldades que enfrentou para chegar até lá.</p>
-                  <span class="overview-tag">#Resiliência #Lógica #Persistência</span>
-                </div>
-              </article>
-
-              <article class="overview-vibe-card card-xbox">
-                <div class="overview-icon"><i class="fa-brands fa-xbox"></i></div>
-                <div class="overview-text">
-                  <h4>Retro Gaming & UX Design</h4>
-                  <p>Inspirado na agilidade visual e nos menus mecânicos do Xbox original e 360. Jogos que ensinaram o valor de uma interface imersiva, responsiva e que responda perfeitamente aos comandos.</p>
-                  <span class="overview-tag">#Dashboards #UXImersivo #2000s</span>
-                </div>
-              </article>
-
-              <article class="overview-vibe-card card-hw">
-                <div class="overview-icon"><i class="fa-solid fa-computer"></i></div>
-                <div class="overview-text">
-                  <h4>Setup Modding & Hardware</h4>
-                  <p>Fascinado por computadores clássicos, teclados mecânicos, overclocking e entender como o processador, a memória e o código se comunicam. Tecnologia com alma e propósito.</p>
-                  <span class="overview-tag">#HardwareRig #CleanCode #CRTEra</span>
-                </div>
-              </article>
-
-              <article class="overview-vibe-card card-music">
-                <div class="overview-icon"><i class="fa-solid fa-guitar"></i></div>
-                <div class="overview-text">
-                  <h4>Trilha Sonora</h4>
-                  <p>Playlist lotada. O fone de ouvido é o meu escudo para manter o foco máximo e entrar em fluxo profundo de desenvolvimento.</p>
-                  <span class="overview-tag">#Soundtrack #FocusState #AltRock</span>
-                </div>
-              </article>
-            </div>
-
-            <div class="gamer-summary-panel">
-              <div class="gamer-sum-head">
-                <i class="fa-solid fa-id-badge"></i> <span>Resumo do Perfil Técnico</span>
-              </div>
-              <div class="gamer-sum-grid">
-                <div class="g-stat"><strong>Especialidade:</strong> Full-Stack Development & Jogos em JS</div>
-                <div class="g-stat"><strong>Ambiente Principal:</strong> VS Code + Git / CMD</div>
-                <div class="g-stat"><strong>Filosofia:</strong> Clean Code, Componentização & Performance</div>
-                <div class="g-stat"><strong>Status Atual:</strong> Criando projetos abertos e colaborando no GitHub</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-pane" id="ob-tab-top8">
-            <div class="myspace-section-header">
-              <h3><i class="fa-solid fa-microchip"></i> Tech Stack & Arsenal Técnico</h3>
-              <p>Aqui estão todas as linguagens, bibliotecas, bancos de dados e ferramentas de desenvolvimento e design 3D do meu fluxo de trabalho:</p>
-            </div>
-
-            <div class="stack-icons-banner">
-              <img src="https://skillicons.dev/icons?i=html,css,js,php,mysql,cpp,react,nodejs,python,vscode,visualstudio,git,github,arduino,blender&theme=dark" alt="Tech Stack Icons" onerror="this.style.display='none'">
-            </div>
-
-            <div class="top8-grid">
-              <article class="top8-card">
-                <div class="top8-icon-box box-html"><i class="devicon-html5-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>HTML5</h4>
-                  <span>Core Technology</span>
-                  <p>Estruturação semântica, acessibilidade e a espinha dorsal de todas as interfaces web.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-css"><i class="devicon-css3-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>CSS3</h4>
-                  <span>Core Technology</span>
-                  <p>Design systems, layouts responsivos, animações avançadas e recriação de interfaces nostálgicas.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-js"><i class="devicon-javascript-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>JavaScript</h4>
-                  <span>Core Technology</span>
-                  <p>O motor por trás de toda a lógica dinâmica, manipulação do DOM e jogos interativos.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-php"><i class="devicon-php-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>PHP</h4>
-                  <span>Core Technology</span>
-                  <p>Desenvolvimento back-end robusto, lógica de negócios, autenticação e arquitetura MVC/CRUD.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-mysql"><i class="devicon-mysql-original colored"></i></div>
-                <div class="top8-details">
-                  <h4>MySQL</h4>
-                  <span>Core Technology</span>
-                  <p>Modelagem relacional, queries otimizadas, consultas seguras e gestão completa de dados.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-cpp"><i class="devicon-cplusplus-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>C++</h4>
-                  <span>Core Technology</span>
-                  <p>Algoritmos de alta performance, lógica computacional pura, estruturas de dados e automação.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-react"><i class="devicon-react-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>React JS</h4>
-                  <span>Currently Learning</span>
-                  <p>Construção de interfaces de usuário reativas, modulares e baseadas em componentes escaláveis.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-node"><i class="devicon-nodejs-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>Node.js</h4>
-                  <span>Currently Learning</span>
-                  <p>Execução de JavaScript no lado do servidor para APIs rápidas e assíncronas.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-py"><i class="devicon-python-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>Python</h4>
-                  <span>Currently Learning</span>
-                  <p>Automação de scripts, processamento de dados e versatilidade algorítmica.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-code"><i class="devicon-vscode-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>VS Code</h4>
-                  <span>Development Tool</span>
-                  <p>Meu ambiente de desenvolvimento principal, configurado para máxima agilidade e clean code.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-vs"><i class="devicon-visualstudio-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>Visual Studio</h4>
-                  <span>Development Tool</span>
-                  <p>IDE para compilação, depuração avançada em C++ e desenvolvimento de sistemas.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-git"><i class="devicon-git-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>Git</h4>
-                  <span>Development Tool</span>
-                  <p>Controle de versão distribuído para rastreamento preciso do histórico de cada projeto.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-gh"><i class="devicon-github-original tech-i"></i></div>
-                <div class="top8-details">
-                  <h4>GitHub</h4>
-                  <span>Development Tool</span>
-                  <p>Hospedagem de repositórios, colaboração em código-fonte e portfólio oficial de projetos abertos.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-ard"><i class="devicon-arduino-plain colored"></i></div>
-                <div class="top8-details">
-                  <h4>Arduino</h4>
-                  <span>Development Tool</span>
-                  <p>Integração entre software e hardware, prototipagem eletrônica e lógica em microcontroladores.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-comp">
-                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/composer/composer-original.svg" width="32" height="32" alt="Composer">
-                </div>
-                <div class="top8-details">
-                  <h4>Composer</h4>
-                  <span>Development Tool</span>
-                  <p>Gerenciador oficial de dependências para PHP, organizando bibliotecas e pacotes com eficiência.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-blender"><i class="devicon-blender-original colored"></i></div>
-                <div class="top8-details">
-                  <h4>Blender 3D</h4>
-                  <span>Design & 3D</span>
-                  <p>Modelagem tridimensional, renderização, texturização e criação de cenários digitais.</p>
-                </div>
-              </article>
-
-              <article class="top8-card">
-                <div class="top8-icon-box box-ink">
-                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/inkscape/inkscape-original.svg" width="32" height="32" alt="Inkscape">
-                </div>
-                <div class="top8-details">
-                  <h4>Inkscape</h4>
-                  <span>Design & 3D</span>
-                  <p>Criação e edição de vetores, ícones, ilustrações SVG e design de ativos visuais.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="tab-pane" id="ob-tab-achievements">
-            <div class="myspace-section-header">
-              <h3><i class="fa-solid fa-trophy"></i> Conquistas Desbloqueadas // Log de Evolução</h3>
-              <p>Marcos importantes na carreira técnica de desenvolvimento e criação de sistemas:</p>
-            </div>
-
-            <div class="achievements-list">
-              <div class="achievement-card unlocked">
-                <div class="achiev-icon"><i class="fa-solid fa-trophy"></i></div>
-                <div class="achiev-text">
-                  <div class="achiev-title-row">
-                    <h4>Desmontando a Matriz — Os Primeiros Passos no Código</h4>
-                    <span class="score-badge">+50 G</span>
-                  </div>
-                  <p>Mergulho inicial nos estudos intensivos de programação. Construção de páginas estruturadas com HTML5 e CSS3, e introdução a algoritmos e lógica com JavaScript e C++.</p>
-                  <span class="achiev-date"><i class="fa-regular fa-calendar"></i> Desbloqueado</span>
-                </div>
-              </div>
-
-              <div class="achievement-card unlocked">
-                <div class="achiev-icon"><i class="fa-solid fa-database"></i></div>
-                <div class="achiev-text">
-                  <div class="achiev-title-row">
-                    <h4>Sistemas Reais — Autenticação & Bancos Relacionais</h4>
-                    <span class="score-badge">+150 G</span>
-                  </div>
-                  <p>Desenvolvimento do primeiro sistema completo de cadastro escolar em PHP e MySQL, aplicando arquitetura CRUD, segurança e gestão. No front-end, criação de um jogo oficial de Xadrez interativo em JS puro.</p>
-                  <span class="achiev-date"><i class="fa-regular fa-calendar"></i> Desbloqueado</span>
-                </div>
-              </div>
-
-              <div class="achievement-card unlocked highlight-achievement">
-                <div class="achiev-icon"><i class="fa-solid fa-bolt"></i></div>
-                <div class="achiev-text">
-                  <div class="achiev-title-row">
-                    <h4>Arquiteto de OS — Portfólio Interativo & Full-Stack Mastery</h4>
-                    <span class="score-badge">+300 G</span>
-                  </div>
-                  <p>Criação desta interface completa recriando o sistema operacional Windows Vista/XP com dashboard Xbox e player MySpace. Código otimizado, sem dependências pesadas, alta responsividade e arquitetura limpa.</p>
-                  <span class="achiev-date"><i class="fa-regular fa-calendar"></i> Desbloqueado</span>
-                </div>
-              </div>
-
-              <div class="achievement-card in-progress">
-                <div class="achiev-icon"><i class="fa-solid fa-lock"></i></div>
-                <div class="achiev-text">
-                  <div class="achiev-title-row">
-                    <h4>Colaborador de Alto Impacto — Próxima Missão</h4>
-                    <span class="score-badge">+500 G</span>
-                  </div>
-                  <p>Pronto para atuar em equipes técnicas de excelência, colaborar em sistemas escaláveis e entregar soluções de software que gerem impacto real e duradouro no mercado.</p>
-                  <span class="achiev-date status-pending"><i class="fa-solid fa-spinner fa-spin"></i> Em Progresso // Objetivo Atual</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-pane" id="ob-tab-comments">
-            <div class="myspace-section-header">
-              <h3><i class="fa-solid fa-comments"></i> Mural de Recados do Perfil // Profile Scrapbook</h3>
-              <p>Deixe um comentário no mural ou confira o que os amigos e a comunidade tech estão comentando:</p>
-            </div>
-
-            <form class="myspace-comment-form" onsubmit="return obAddComment(event)">
-              <div class="form-inputs">
-                <input type="text" id="obCommentName" placeholder="Seu Nome / Gamertag..." required maxlength="30" aria-label="Seu nome">
-                <input type="text" id="obCommentAvatar" placeholder="URL ou arquivo de foto de perfil (opcional)..." maxlength="300" aria-label="Foto de perfil">
-                <input type="text" id="obCommentText" placeholder="Escreva um recado no mural do Mateus..." required maxlength="160" aria-label="Seu comentário">
-                <button type="submit" class="btn-post-comment"><i class="fa-solid fa-paper-plane"></i> Postar no Mural</button>
-              </div>
-            </form>
-
-            <div class="myspace-comments-list" id="obCommentsList">
-              
-              <article class="myspace-comment-item">
-                <div class="comment-author-img">
-
-                  <img src="assets/download.jpg" alt="Dev_Alex2004" class="comment-avatar-img">
-                  <div class="avatar-circle dev-alex" style="display:none"><i class="fa-solid fa-user-astronaut"></i></div>
-                  <span class="author-name">Dev_Alex2004</span>
-                </div>
-                <div class="comment-content">
-                  <div class="comment-meta">Postado hoje às 14:22 <span>• Online</span></div>
-                  <p>Uau, eu acho que você é um dos devs mais criativos de todos</p>
-                </div>
-              </article>
-
-              <article class="myspace-comment-item">
-                <div class="comment-author-img">
-
-                  <img src="assets/images.jpg" alt="SkateAndCode" class="comment-avatar-img">
-                  <div class="avatar-circle dev-skate" style="display:none"><i class="fa-solid fa-person-skating"></i></div>
-                  <span class="author-name">SkateAndCode</span>
-                </div>
-                <div class="comment-content">
-                  <div class="comment-meta">Postado ontem às 21:05 <span> Online</span></div>
-                  <p>Aquele jogo de Xadrez em JS está rodando lisinho! já virei até top 1 global</p>
-                </div>
-              </article>
-
-              <article class="myspace-comment-item">
-                <div class="comment-author-img">
-
-                  <img src="assets/xbox.jpg" alt="RetroSetup_BR" class="comment-avatar-img">
-                  <div class="avatar-circle dev-retro" style="display:none"><i class="fa-brands fa-xbox"></i></div>
-                  <span class="author-name">RetroSetup_BR</span>
-                </div>
-                <div class="comment-content">
-                  <div class="comment-meta">Postado há 3 dias <span>• Offline</span></div>
-                  <p>Gamerscore de respeito e programando pesado em C++ e JavaScript. Setup nota 10, parabéns pelos projetos no GitHub!</p>
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-        </div>
       </div>
     `
   },
   projects: {
     title: 'Projetos — Windows Explorer',
-    status: '4 projetos selecionados',
+    status: '1 projeto selecionado',
     content: `
       <div class="explorer-toolbar">
         <button type="button"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
@@ -436,10 +86,11 @@ const apps = {
         <button type="button"><i class="fa-solid fa-list"></i> Exibições</button>
       </div>
       <div class="project-list">
+<<<<<<< HEAD
         ${project('Sistema em PHP', 'Meu primeiro sistema completo.', 'https://apertureweb.42web.io/')}
+=======
+>>>>>>> 3a8c3fa (AJUSTE DE UI)
         ${project('Chess // Jogo de Xadrez JS', 'Recriação interativa de Xadrez baseado nas regras oficiais e validação de movimentos.', 'https://mateusrmelo-collab.github.io/Chess/')}
-        ${project('Pixelforge', 'Site de pixel arte baseado em estéticas dos anos 2000', 'https://mateusrmelo-collab.github.io/Pixelforge/')}
-        ${project('Créditos & Trilha Sonora', 'Experiência audiovisual com música de fundo e rolagem de créditos interativa.', 'https://mateusrmelo-collab.github.io/Tentativa-de-creditos')}
       </div>`
   },
   social: {
@@ -599,7 +250,7 @@ function obAddComment(event) {
 
   const article = document.createElement('article');
   article.className = 'myspace-comment-item new-post';
-  
+
   let avatarHtml = `<div class="avatar-circle dev-new"><i class="fa-solid fa-user-check"></i></div>`;
   if (avatarUrl) {
     avatarHtml = `
@@ -686,7 +337,7 @@ function openApp(appId) {
   const win = document.createElement('article');
   win.className = 'vista-window';
   win.dataset.app = appId;
-  
+
   if (appId === 'about') {
     win.classList.add('window-about-ob');
   }
@@ -714,7 +365,7 @@ function openApp(appId) {
     </header>
     <div class="window-body ${app.bodyClass || ''}">${app.content}</div>
     <footer class="window-statusbar">${app.status}</footer>`;
-  
+
   windowLayer.appendChild(win);
 
   const task = document.createElement('button');
@@ -848,7 +499,7 @@ function initializeCmd(win) {
       output.textContent +=
       `rm: removendo '/'...
 ERRO CRÍTICO!
-      
+
 Boa tentativa`;
       unlockAchievement("secret");
     }
@@ -987,7 +638,9 @@ const achievements = {
         title:"Bem-vindo!",
         desc:"Obrigado por visitar meu portfólio.",
         score:"+10G",
-        gif:"assets/3dgifmaker23100.gif"
+        gif:"assets/3dgifmaker23100.gif",
+        icon:"photo",
+        lines:["Mateus entrou", "no Xbox LIVE"]
     },
 
     explorer:{
@@ -1031,7 +684,7 @@ const achievements = {
         score:"+100G",
         gif:"assets/3dgifmaker39776.gif"
     },
-    
+
     about:{
       title:"Conhecendo o Dev",
       desc:"Você abriu o perfil do Mateus.",
@@ -1040,41 +693,209 @@ const achievements = {
     }
 };
 
+const XBOX_ASSETS = {
+  logo:  "assets/xbox-logo.png",
+  photo: "assets/pfp.jpg",
+  sound: "assets/xbox_notification.mp3"
+};
+
+const xboxSound = new Audio(XBOX_ASSETS.sound);
+xboxSound.preload = "auto";
+xboxSound.volume = 0.8;
+
+const xboxQueue = [];
+let xboxBusy = false;
+let xboxWaitingGesture = false;
+
+function xblEsc(s){
+  return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+
+function xblHasUnlocked(id){
+  try { return !!localStorage.getItem("achievement_" + id); } catch (e) { return false; }
+}
+
 function unlockAchievement(id){
+  if (xblHasUnlocked(id)) return;
+  const data = achievements[id];
+  if (!data) return;
+  if (xboxQueue.some(item => item.id === id)) return;
+  xboxQueue.push({ id, data });
+  runXboxQueue();
+}
 
-    if(localStorage.getItem("achievement_" + id)) return;
+function startXboxSound(){
+  try {
+    xboxSound.currentTime = 0;
+    const p = xboxSound.play();
+    if (p && p.then) {
+      return p.then(() => true).catch(err => !(err && err.name === "NotAllowedError"));
+    }
+  } catch (e) {}
+  return Promise.resolve(true);
+}
 
-    localStorage.setItem("achievement_" + id, "true");
+function waitForXboxGesture(){
+  if (xboxWaitingGesture) return;
+  xboxWaitingGesture = true;
+  const evs = ["pointerdown", "pointerup", "click", "keydown", "touchend"];
+  const go = () => {
+    evs.forEach(ev => window.removeEventListener(ev, go, true));
+    xboxWaitingGesture = false;
+    runXboxQueue();
+  };
+  evs.forEach(ev => window.addEventListener(ev, go, true));
+}
 
-    const data = achievements[id];
-    if(!data) return;
+async function runXboxQueue(){
+  if (xboxBusy || !xboxQueue.length) return;
+  xboxBusy = true;
 
-    const container = document.getElementById("achievement-container");
-
-    const div = document.createElement("div");
-    div.className = "achievement";
-
-    div.innerHTML = `
-        <img src="${data.gif}">
-        <div class="achievement-info">
-            <span class="achievement-title">Achievement Unlocked</span>
-            <span class="achievement-name">${data.title}</span>
-            <span class="achievement-desc">${data.desc}</span>
-            <span class="achievement-score">${data.score}</span>
-        </div>
-    `;
-
-    container.appendChild(div);
-
-    requestAnimationFrame(() => div.classList.add("show"));
-
-    setTimeout(() => {
-        div.classList.remove("show");
-        div.classList.add("hide");
-
-        setTimeout(() => div.remove(), 500);
-    }, 5000);
+  const item = xboxQueue[0];
+  const soundOk = await startXboxSound();
+  if (!soundOk) {
+    xboxBusy = false;
+    waitForXboxGesture();
+    return;
   }
+
+  xboxQueue.shift();
+  try { localStorage.setItem("achievement_" + item.id, "true"); } catch (e) {}
+
+  await playXboxNotification(item.data);
+  xboxBusy = false;
+  runXboxQueue();
+}
+
+function xblBuildRing(svg){
+  const NS = "http://www.w3.org/2000/svg", R = 41, C = 50, GAP = 12;
+  const pt = a => { const r = a * Math.PI / 180; return [C + R * Math.cos(r), C + R * Math.sin(r)]; };
+  const arc = (a0, a1) => { const p = pt(a0), q = pt(a1); return `M${p[0]} ${p[1]} A${R} ${R} 0 0 1 ${q[0]} ${q[1]}`; };
+  const mk = (tag, attrs) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  };
+
+  const segs = [];
+  for (let k = 0; k < 4; k++) {
+    const s = mk("path", { d: arc(k * 90 + GAP / 2, (k + 1) * 90 - GAP / 2), "class": "xbl-seg" });
+    s.style.stroke = "#0c0c0c";
+    svg.appendChild(s);
+    segs.push(s);
+  }
+
+  const dTL = arc(180 + GAP / 2, 270 - GAP / 2);
+  const litBase = mk("path", { d: dTL, "class": "xbl-litbase" });
+  const lit = mk("path", { d: dTL, "class": "xbl-lit" });
+  svg.appendChild(litBase);
+  svg.appendChild(lit);
+
+  const blks = [];
+  for (let j = 0; j < 4; j++) {
+    const r = mk("rect", { x: 46.5, y: -1, width: 7, height: 14, fill: "#050505", transform: `rotate(${j * 90} 50 50)` });
+    svg.appendChild(r);
+    blks.push(r);
+  }
+  return { segs, litBase, lit, blks };
+}
+
+const XBL_T0 = 0.60, XBL_T_END = 4.23, XBL_TOT = XBL_T_END - XBL_T0;
+
+function xblAnimate(list, el, frames){
+  const off = v => Math.min(1, Math.max(0, (v - XBL_T0) / XBL_TOT));
+  const kf = frames.map(f => Object.assign({ offset: off(f[0]) }, f[1]));
+  const first = kf[0], last = kf[kf.length - 1];
+
+  if (first.offset > 0) kf.unshift(Object.assign({}, first, { offset: 0 }));
+  if (last.offset < 1) kf.push(Object.assign({}, last, { offset: 1 }));
+  const a = el.animate(kf, { duration: XBL_TOT * 1000, fill: "both", easing: "linear" });
+  list.push(a);
+  return a;
+}
+
+function playXboxNotification(data){
+  return new Promise(resolve => {
+    const container = document.getElementById("achievement-container");
+    if (!container) { resolve(); return; }
+
+    const usePhoto = data.icon === "photo";
+    const iconSrc = usePhoto ? XBOX_ASSETS.photo : data.gif;
+    const textHtml = data.lines
+      ? data.lines.map(xblEsc).join("<br>")
+      : `<strong>${xblEsc(data.title)}</strong><br>${xblEsc(data.desc)} <span class="xbl-g">${xblEsc(data.score)}</span>`;
+
+    const wrap = document.createElement("div");
+    wrap.className = "xbl";
+    wrap.innerHTML = `
+      <div class="xbl-pill"><div class="xbl-txt">${textHtml}</div></div>
+      <div class="xbl-icon">
+        <div class="xbl-house"></div>
+        <svg class="xbl-ring" viewBox="0 0 100 100"></svg>
+        <div class="xbl-core"></div>
+        <img class="xbl-logo" alt="" src="${XBOX_ASSETS.logo}">
+        <img class="xbl-badge${usePhoto ? " xbl-badge--photo" : ""}" alt="" src="${xblEsc(iconSrc)}">
+      </div>`;
+    container.appendChild(wrap);
+
+    const $ = sel => wrap.querySelector(sel);
+    const pill = $(".xbl-pill"), txt = $(".xbl-txt"), icon = $(".xbl-icon");
+    const house = $(".xbl-house"), core = $(".xbl-core");
+    const logo = $(".xbl-logo"), badge = $(".xbl-badge");
+    const ring = xblBuildRing($(".xbl-ring"));
+
+    const D0 = icon.offsetWidth || 1;
+    const Wd = 1.29 + txt.offsetWidth / D0 + 0.43;
+    wrap.style.width = Wd + "em";
+
+    const maxW = window.innerWidth - 16;
+    if (Wd * D0 > maxW) wrap.style.setProperty("--xbl-d", (maxW / Wd) + "px");
+
+    const px = f => Math.max(1, Wd * f) + "em";
+    const anims = [];
+    const A = (el, frames) => xblAnimate(anims, el, frames);
+
+    A(icon, [[0.60,{opacity:0}],[0.67,{opacity:.28}],[0.73,{opacity:.62}],[0.80,{opacity:1}],[3.95,{opacity:1}],[4.23,{opacity:0}]]);
+    A(icon, [[0.60,{transform:"scale(1.0)"}],[0.67,{transform:"scale(1.07)"}],[0.73,{transform:"scale(1.2)"}],
+      [0.80,{transform:"scale(1.32)"}],[0.87,{transform:"scale(1.29)"}],[0.93,{transform:"scale(1.13)"}],
+      [1.00,{transform:"scale(1)"}],[3.73,{transform:"scale(1)"}],[4.23,{transform:"scale(.85)"}]]);
+
+    A(house, [[0.60,{backgroundColor:"#e2e2e2"}],[0.73,{backgroundColor:"#c6c6c6"}],[0.80,{backgroundColor:"#6a6a6a"}],[0.87,{backgroundColor:"#9f9f9f"}],
+      [0.93,{backgroundColor:"#b8c4b0"}],[1.00,{backgroundColor:"#b8c4b0"}],[1.07,{backgroundColor:"#0c0c0c"}]]);
+    ring.segs.forEach(p => {
+      A(p, [[0.60,{stroke:"#e2e2e2"}],[0.73,{stroke:"#cfcfcf"}],[0.80,{stroke:"#6a6a6a"}],[0.87,{stroke:"#9f9f9f"}],[0.93,{stroke:"#b8c4b0"}],
+        [1.00,{stroke:"#b8c4b0"}],[1.07,{stroke:"#738f68"}],[1.20,{stroke:"#8c8c8c"}]]);
+    });
+    ring.blks.forEach(b => A(b, [[0.74,{opacity:0}],[0.80,{opacity:1}]]));
+    A(core, [[0.76,{opacity:0}],[0.80,{opacity:1}]]);
+    A(ring.litBase, [[1.07,{opacity:0}],[1.13,{opacity:.7}],[1.20,{opacity:1}]]);
+    A(ring.lit, [[1.07,{opacity:0}],[1.13,{opacity:.7}],[1.20,{opacity:1}]]);
+
+    A(logo, [[0.67,{opacity:0}],[0.73,{opacity:1}],[1.33,{opacity:1}],[1.40,{opacity:.6}],[1.47,{opacity:0}]]);
+    A(logo, [[0.73,{transform:"scale(.45)"}],[0.80,{transform:"scale(.55)"}],[0.87,{transform:"scale(.57)"}],
+      [0.93,{transform:"scale(.6)"}],[1.00,{transform:"scale(.62)"}],[1.07,{transform:"scale(.62)"}],
+      [1.40,{transform:"scale(.62)"}],[1.47,{transform:"scale(.55)"}]]);
+
+    A(badge, [[1.40,{opacity:0,transform:"scale(.8)"}],[1.47,{opacity:.55,transform:"scale(.92)"}],[1.53,{opacity:1,transform:"scale(1)"}]]);
+
+    A(pill, [[0.78,{opacity:0}],[0.80,{opacity:1}],[3.73,{opacity:1}],[4.1,{opacity:0}]]);
+    A(pill, [[0.80,{width:px(0)}],[0.87,{width:px(.37)}],[0.93,{width:px(.60)}],[1.00,{width:px(.82)}],
+      [1.07,{width:px(1.05)}],[1.13,{width:px(1.057)}],[1.20,{width:px(1.03)}],[1.40,{width:px(1)}],
+      [3.73,{width:px(1)}],[4.1,{width:px(0)}]]);
+    A(pill, [[0.80,{transform:"scaleY(.8)"}],[0.87,{transform:"scaleY(.89)"}],[0.93,{transform:"scaleY(1)"}]]);
+    A(txt, [[1.00,{opacity:0}],[1.07,{opacity:1}],[3.73,{opacity:1}],[3.9,{opacity:0}]]);
+
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      wrap.remove();
+      resolve();
+    };
+    Promise.all(anims.map(a => a.finished.catch(() => {}))).then(done);
+    setTimeout(done, XBL_TOT * 1000 + 800);
+  });
+}
 
 window.addEventListener("load", () => {
 
@@ -1083,4 +904,3 @@ window.addEventListener("load", () => {
     }, 1000);
 
 });
-
