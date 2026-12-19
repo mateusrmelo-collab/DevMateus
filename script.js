@@ -86,10 +86,6 @@ const apps = {
         <button type="button"><i class="fa-solid fa-list"></i> Exibições</button>
       </div>
       <div class="project-list">
-<<<<<<< HEAD
-        ${project('Sistema em PHP', 'Meu primeiro sistema completo.', 'https://apertureweb.42web.io/')}
-=======
->>>>>>> 3a8c3fa (AJUSTE DE UI)
         ${project('Chess // Jogo de Xadrez JS', 'Recriação interativa de Xadrez baseado nas regras oficiais e validação de movimentos.', 'https://mateusrmelo-collab.github.io/Chess/')}
       </div>`
   },
