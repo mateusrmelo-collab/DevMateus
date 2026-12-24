@@ -20,7 +20,8 @@ const icons = {
   social: 'fa-solid fa-address-book',
   vscode: 'fa-solid fa-code',
   cmd: 'fa-solid fa-terminal',
-  trash: 'fa-solid fa-trash-can'
+  trash: 'fa-solid fa-trash-can',
+  calc: 'fa-solid fa-calculator'
 };
 
 const appIconImages = {
@@ -29,10 +30,19 @@ const appIconImages = {
   social: 'assets/vista_messenger.ico',
   vscode: 'assets/vs-removebg-preview.png',
   cmd: 'assets/cmd-removebg-preview.png',
-  trash: 'assets/trash-icon.png'
+  trash: 'assets/trash-icon.png',
+  calc: 'assets/calculator-icon.png'
 };
 
 const apps = {
+  calc: {
+    title: 'Calculadora',
+    status: 'Use também o teclado',
+    bodyClass: 'calc-body',
+    content: `<nav class="calc-menu"><button type="button" data-menu="view">Exibir</button><button type="button" data-menu="copy">Editar (copiar)</button><button type="button" data-menu="help">Ajuda</button></nav>
+      <div class="calc-display"><small data-history></small><output data-display>0</output></div>
+      <div class="calc-keys"><button type="button" data-key="mc">MC</button><button type="button" data-key="mr">MR</button><button type="button" data-key="ms">MS</button><button type="button" data-key="m+">M+</button><button type="button" data-key="m-">M-</button><button type="button" data-key="back">←</button><button type="button" data-key="ce">CE</button><button type="button" data-key="c">C</button><button type="button" data-key="neg">±</button><button type="button" data-key="sqrt">√</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="/">/</button><button type="button" data-key="%">%</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="*">*</button><button type="button" data-key="inv">1/x</button><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="-">-</button><button type="button" data-key="=">=</button><button type="button" data-key="0">0</button><button type="button" data-key=".">,</button><button type="button" data-key="+">+</button></div>`
+  },
   about: {
     title: 'Sobre Mim',
     status: 'Mateus Rodrigues // Web Developer',
@@ -380,6 +390,7 @@ function openApp(appId) {
   if (appId === 'cmd') initializeCmd(win);
   if (appId === 'vscode') initializeVsCode(win);
   if (appId === 'trash') initializeTrash(win);
+  if (appId === 'calc') initializeCalc(win);
   if (appId === "projects") {unlockAchievement("explorer");}
   if (appId === "social") {unlockAchievement("social");}
   if(appId === "about"){unlockAchievement("about");}
@@ -475,7 +486,8 @@ function initializeCmd(win) {
     const command = raw.toLowerCase();
     output.innerHTML += `\nC:\\Users\\Mateus&gt;${escapeHtml(raw)}\n`;
     const commands = {
-      help: 'Comandos disponíveis: help, about, projects, social, vscode, xbox, myspace, clear, date, whoami, echo',
+      help: 'Comandos disponíveis: help, about, projects, social, vscode, xbox, myspace, clear, date, whoami, echo, calc',
+      calc: 'Abrindo Calculadora...',
       about: 'Abrindo perfil Sobre Mim...',
       projects: 'Abrindo Projetos...',
       social: 'Abrindo Redes Sociais...',
@@ -503,7 +515,7 @@ Boa tentativa`;
     else if (commands[command]) {
       output.textContent += commands[command] + '\n';
 
-      if (['about', 'projects', 'social', 'vscode'].includes(command)) {
+      if (['about', 'projects', 'social', 'vscode', 'calc'].includes(command)) {
         openApp(command);
       }
     }
@@ -550,6 +562,104 @@ function initializeTrash(win) {
     });
   }
   unlockAchievement("trash");
+}
+
+function initializeCalc(win) {
+  const display = win.querySelector('[data-display]');
+  const history = win.querySelector('[data-history]');
+  let value = '0';      // o que aparece no visor
+  let total = null;     // primeiro número da conta
+  let op = null;        // operação pendente
+  let last = null;      // permite repetir com "="
+  let fresh = true;     // o próximo dígito começa um número novo
+  let memory = 0;
+  let error = '';
+  let group = false;    // separador de milhar (menu Exibir)
+
+  const clean = n => Number(n.toPrecision(15));
+  const format = text => {
+    const [int, dec] = text.split('.');
+    const head = group && !int.includes('e') ? int.replace(/\B(?=(\d{3})+$)/g, '.') : int;
+    return dec === undefined ? head : `${head},${dec}`;
+  };
+  const show = () => {
+    display.textContent = error || format(value);
+    history.textContent = op ? `${format(String(total))} ${op}` : '';
+  };
+  const reset = () => { value = '0'; total = op = last = null; fresh = true; error = ''; };
+  const set = n => {
+    if (!Number.isFinite(n)) { reset(); error = 'Resultado indefinido'; return; }
+    value = String(clean(n));
+    fresh = true;
+  };
+  const calc = (a, o, b) => {
+    if (o === '/' && b === 0) return NaN;
+    return o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : a / b;
+  };
+
+  function press(key) {
+    if (error && !/^[0-9]$/.test(key) && key !== 'c' && key !== 'ce') return;
+    if (error) reset();
+    const n = Number(value);
+
+    if (/^[0-9]$/.test(key)) {
+      if (fresh || value === '0') value = key;
+      else if (value.replace(/\D/g, '').length < 16) value += key;
+      fresh = false;
+    } else if (key === '.') {
+      if (fresh) { value = '0.'; fresh = false; }
+      else if (!value.includes('.')) value += '.';
+    } else if (['+', '-', '*', '/'].includes(key)) {
+      if (op && !fresh) set(calc(total, op, n));
+      if (error) return show();
+      total = Number(value); op = key; fresh = true; last = null;
+    } else if (key === '=') {
+      if (op) {
+        last = { op, n };
+        const result = calc(total, op, n);
+        op = null; total = null;
+        set(result);
+      } else if (last) set(calc(n, last.op, last.n));
+      fresh = true;
+    } else if (key === 'back') {
+      if (!fresh) value = value.slice(0, -1);
+      if (value === '' || value === '-') value = '0';
+    } else if (key === 'neg') value = value.startsWith('-') ? value.slice(1) : n ? '-' + value : value;
+    else if (key === 'sqrt') set(Math.sqrt(n));
+    else if (key === 'inv') set(1 / n);
+    else if (key === '%') set(op ? total * n / 100 : 0);
+    else if (key === 'c') reset();
+    else if (key === 'ce') { value = '0'; fresh = true; }
+    else if (key === 'mc') memory = 0;
+    else if (key === 'mr') set(memory);
+    else if (key === 'ms') { memory = n; fresh = true; }
+    else if (key === 'm+') { memory += n; fresh = true; }
+    else if (key === 'm-') { memory -= n; fresh = true; }
+    // % e MR contam como número digitado para a próxima operação
+    if (key === '%' || key === 'mr' || key === 'sqrt' || key === 'inv') fresh = false;
+    show();
+  }
+
+  win.tabIndex = -1;
+  win.addEventListener('click', e => {
+    const button = e.target.closest('[data-key], [data-menu]');
+    if (!button) return;
+    if (button.dataset.key) press(button.dataset.key);
+    else if (button.dataset.menu === 'view') { group = !group; show(); }
+    else if (button.dataset.menu === 'copy') navigator.clipboard?.writeText(display.textContent).catch(() => {});
+    else history.textContent = 'Enter: = | Esc: C | Delete: CE';
+    win.focus({ preventScroll: true });
+  });
+  win.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const map = { Enter: '=', Escape: 'c', Delete: 'ce', Backspace: 'back', ',': '.' };
+    const key = map[e.key] || e.key;
+    if (!/^([0-9.+\-*\/=%]|c|ce|back)$/.test(key)) return;
+    e.preventDefault();
+    press(key);
+  });
+  setTimeout(() => win.focus({ preventScroll: true }), 0);
+  unlockAchievement('calc');
 }
 
 const isTouchLayout = () => window.matchMedia('(pointer: coarse), (max-width: 700px)').matches;
@@ -629,6 +739,13 @@ document.getElementById('turnOnButton').addEventListener('click', () => {
 });
 
 const achievements = {
+
+    calc:{
+        title:"Matemático",
+        desc:"Você abriu a Calculadora.",
+        score:"+20G",
+        gif:"assets/3dgifmaker44707.gif"
+    },
 
     welcome:{
         title:"Bem-vindo!",
