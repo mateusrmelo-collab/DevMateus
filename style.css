@@ -2591,7 +2591,6 @@ body {
   }
 }
 
-/* Calculadora (estilo Windows 7) */
 .vista-window[data-app="calc"] {
   width: 300px;
   height: 470px;

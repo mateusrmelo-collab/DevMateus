@@ -567,14 +567,14 @@ function initializeTrash(win) {
 function initializeCalc(win) {
   const display = win.querySelector('[data-display]');
   const history = win.querySelector('[data-history]');
-  let value = '0';      // o que aparece no visor
-  let total = null;     // primeiro número da conta
-  let op = null;        // operação pendente
-  let last = null;      // permite repetir com "="
-  let fresh = true;     // o próximo dígito começa um número novo
+  let value = '0';
+  let total = null;
+  let op = null;
+  let last = null;
+  let fresh = true;
   let memory = 0;
   let error = '';
-  let group = false;    // separador de milhar (menu Exibir)
+  let group = false;
 
   const clean = n => Number(n.toPrecision(15));
   const format = text => {
@@ -635,7 +635,6 @@ function initializeCalc(win) {
     else if (key === 'ms') { memory = n; fresh = true; }
     else if (key === 'm+') { memory += n; fresh = true; }
     else if (key === 'm-') { memory -= n; fresh = true; }
-    // % e MR contam como número digitado para a próxima operação
     if (key === '%' || key === 'mr' || key === 'sqrt' || key === 'inv') fresh = false;
     show();
   }
